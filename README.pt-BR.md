@@ -2,10 +2,6 @@
 
 # Zavik
 
-**Motor de dev CLI & orquestração por IA** de código aberto — detecta sua
-stack, audita a **supply-chain** das suas dependências, entrega a qualquer
-agente de IA um briefing de uma chamada.
-
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![CI](https://github.com/Jhongamers/zavik/actions/workflows/ci.yml/badge.svg)](https://github.com/Jhongamers/zavik/actions/workflows/ci.yml)
 
@@ -13,10 +9,13 @@ agente de IA um briefing de uma chamada.
 
 </div>
 
-**Funciona com qualquer agente** — Claude Code, Codex, OpenCode, Cursor,
-Antigravity, aider, Copilot — ou sem agente nenhum. O Zavik é uma CLI pura:
-saída `--json` estável e exit codes *são* a interface; não existe plugin de
-vendor pra instalar. *(Compatibilidade, não filiação.)*
+**Pare de gastar contexto do agente explorando repositório — e confira o que ele instalaria antes de instalar.**
+
+`zavik context --json` entrega a qualquer agente de código, em uma chamada, o briefing de um repo desconhecido: stack detectada, como instalar dependências / buildar / testar / rodar, entrypoints e riscos. Local e determinístico — nenhum token de IA gasto descobrindo o que o manifesto já diz.
+
+Antes de qualquer instalação, `zavik audit` confere a cadeia de dependências — scripts de instalação, dependências git/path fora do registry, pacotes que não existem, sinais de typosquat — e pede sua confirmação risco a risco. `--yes` nunca libera risco.
+
+Funciona com Claude Code, Codex, OpenCode, Cursor, aider, Copilot — ou sem agente nenhum. Grátis e MIT.
 
 ## Como rodar
 
