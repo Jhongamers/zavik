@@ -117,7 +117,7 @@ zavik docker  --json          # idem, modo Docker
 
 > `prepare`/`docker` com `--json` entregam o **plano** e os **riscos** de forma
 > estruturada e **não executam** — execução é interativa/humana. É o combo
-> "IA propõe, humano aprova" (roadmap 2.3).
+> "IA propõe, humano aprova".
 
 Exemplo (`detect --json`, enxugado):
 ```json
@@ -131,8 +131,7 @@ Exemplo (`detect --json`, enxugado):
 
 ### Idioma (`--lang`)
 
-Texto humano da CLI: **inglês por padrão** (default virado no i18n de
-pré-lançamento); `--lang pt-BR` (também `--lang=pt-BR` e
+Texto humano da CLI: **inglês por padrão**; `--lang pt-BR` (também `--lang=pt-BR` e
 `ZAVIK_LANG=pt-BR`, ou locale BR do sistema `LC_ALL`/`LANG=pt_BR…`)
 troca as mensagens pro português, `--lang en` volta pro inglês. **Saída de
 máquina nunca troca**: chaves/valores de JSON, SARIF e exit codes são
@@ -364,10 +363,10 @@ jobs:
 - Action cobre Linux (x64/arm64) e macOS (arm64). Windows: baixar o `.zip` da
   Release manualmente (o binário é publicado).
 
-#### Licença (`license`) — fundação da monetização (offline)
+#### Licença (`license`)
 
 Modelo escolhido: **open core + assinatura**. O CLI é grátis; a licença é a
-chave que destrava (e destravará) o que é pago — sem nenhuma chamada de rede.
+chave que destrava o dataset pago — sem nenhuma chamada de rede.
 
 ```bash
 zavik license install <chave|@arquivo>   # valida localmente (Ed25519) e instala
@@ -620,19 +619,15 @@ quantidade. Sem `--all`, ele olha só a raiz (comportamento previsível).
 A tabela completa de palavras-chave está em
 `crates/plugins/src/detector/`.
 
-## Status
+## Status e honestidade
 
-- [x] Estrutura do workspace e direção de dependências.
-- [x] EventBus funcional com assinantes.
-- [x] Contratos de capability (`FileSystemAccess`, `ProjectDetector`, `CommandRunner`).
-- [x] Caso de uso: verificar `README.md` (POC inicial).
-- [x] Caso de uso: detecção de linguagem, framework e dependências.
-- [x] Caso de uso: preparar projeto para rodar (sem Docker e com Docker).
-- [x] Sistema de permissão (interativo, `--yes`, `--dry-run`, `--force`).
-- [ ] Analisador de dependências desatualizadas/vulneráveis.
-- [ ] Execução isolada (sandbox) para instalações.
-- [ ] UI desktop via Tauri v2 (ADR 0006).
-- Contribuir: ver [CONTRIBUTING.md](CONTRIBUTING.md) (proponha numa issue
-  antes de código; testes obrigatórios; sem dependência nova sem discussão).
-  Segurança: [SECURITY.md](SECURITY.md) — reportagem privada de
+- Tudo descrito acima está implementado e sob teste (clippy limpo). Roadmap:
+  [ROADMAP.md](ROADMAP.md).
+- Limitações honestas estão apontadas ao longo deste README — nada promete
+  mais do que a ferramenta faz. Execução automática de correções é **fora de
+  escopo** por design: o Zavik só **propõe** correções.
+- Licença: [MIT](LICENSE).
+- Contribuir com código/docs: [CONTRIBUTING.md](CONTRIBUTING.md) (proponha
+  numa issue antes de código; testes obrigatórios; sem dependência nova sem
+  discussão). Segurança: [SECURITY.md](SECURITY.md) — reportagem privada de
   vulnerabilidade ativada; não abra issue pública pra vuln.

@@ -48,8 +48,8 @@ cp target/release/zavik ~/.local/bin/   # or anywhere on your PATH
 Requires Rust stable. Every `v*` tag publishes binaries
 (linux x64/arm64, macOS arm64, Windows) + `.sha256` checksums on
 [Releases](https://github.com/Jhongamers/zavik/releases); the installer
-above and `cargo install` cover the main doors (package-manager one-liners
-are on the launch roadmap).
+above and `cargo install` cover the main doors today (package-manager
+one-liners — brew/npx/winget — are planned).
 
 > **For AI agents:** clone + `cargo build --release` is the canonical
 > zero-mystery install. After that, `zavik context --json` is the fastest
@@ -148,8 +148,7 @@ Example (`detect --json`, trimmed):
 
 ### Language (`--lang`)
 
-Human CLI text: **English by default** (flipped at the pre-launch i18n
-milestone); `--lang pt-BR` (also `--lang=pt-BR` and `ZAVIK_LANG=pt-BR`,
+Human CLI text: **English by default**; `--lang pt-BR` (also `--lang=pt-BR` and `ZAVIK_LANG=pt-BR`,
 or a BR system locale `LC_ALL`/`LANG=pt_BR…`) switches the messages to
 Brazilian Portuguese, `--lang en` forces English back. **Machine output
 never switches**: JSON keys/values, SARIF and exit codes are always
@@ -385,10 +384,10 @@ jobs:
 - The action covers Linux (x64/arm64) and macOS (arm64). Windows: download the
   `.zip` from the Release manually (the binary is published).
 
-#### License (`license`) — monetization foundation (offline)
+#### License (`license`)
 
 Chosen model: **open core + subscription**. The CLI is free; the license is
-the key that unlocks (and will unlock) what's paid — with zero network calls.
+the key that unlocks the paid dataset — with zero network calls.
 
 ```bash
 zavik license install <key|@file>   # validates locally (Ed25519) and installs
@@ -648,10 +647,9 @@ The full keyword table lives in `crates/plugins/src/detector/`.
 ## Status & honesty
 
 - Everything described above is implemented and under test (210 passing,
-  clippy clean). Pre-launch roadmap (installer, brew/npx/winget):
-  [ROADMAP.md](ROADMAP.md).
+  clippy clean). Roadmap: [ROADMAP.md](ROADMAP.md).
 - **Language**: human-facing CLI messages ship in **pt-BR + English** with
-  **English as the default** (pre-launch i18n, `--lang pt-BR` to switch); the
+  **English as the default** (`--lang pt-BR` to switch); the
   machine contract (JSON, SARIF, exit codes) is **always English**.
 - Honest limitations are called out inline throughout this README — nothing
   claims more than the tool does. Automatic fix execution is **out of scope**
