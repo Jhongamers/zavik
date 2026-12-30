@@ -17,6 +17,8 @@ Antes de qualquer instalação, `zavik audit` confere a cadeia de dependências 
 
 Funciona com Claude Code, Codex, OpenCode, Cursor, aider, Copilot — ou sem agente nenhum. Grátis e MIT.
 
+![zavik detect → audit (achado MEDIUM real) → exportação SARIF](https://jhongamers.github.io/zavik/demo.gif)
+
 ## Como rodar
 
 **Instalação rápida** (linux x64/arm64, macOS arm64; instala a **última**
