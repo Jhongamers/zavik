@@ -17,6 +17,8 @@ Before anything gets installed, `zavik audit` checks the dependency supply chain
 
 Works with Claude Code, Codex, OpenCode, Cursor, aider, Copilot — or with no agent at all. Free and MIT.
 
+![zavik detect → audit (real MEDIUM finding) → SARIF export](https://jhongamers.github.io/zavik/demo.gif)
+
 ## Install
 
 **Quick install** (linux x64/arm64, macOS arm64; installs the **latest**
