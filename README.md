@@ -37,6 +37,16 @@ Prefer downloading the script, reading it, then running it — our own
 `ZAVIK_VERSION` (pin a tag), `ZAVIK_INSTALL_DIR`, `ZAVIK_BASE_URL`
 (mirrors, air-gapped, tests), `ZAVIK_LATEST_URL` (latest-release endpoint).
 
+**Via npm** (linux x64/arm64, macOS arm64):
+
+```bash
+npm install -g zavik                # or: npx zavik
+```
+
+Zero-dependency shim: `npm install` copies files and runs nothing; the
+sha256-verified binary downloads on first run
+([design](docs/design-npm.md)).
+
 **From source** (always works):
 
 ```bash
@@ -48,8 +58,8 @@ cp target/release/zavik ~/.local/bin/   # or anywhere on your PATH
 Requires Rust stable. Every `v*` tag publishes binaries
 (linux x64/arm64, macOS arm64, Windows) + `.sha256` checksums on
 [Releases](https://github.com/Jhongamers/zavik/releases); the installer
-above and `cargo install` cover the main doors today (package-manager
-one-liners — brew/npx/winget — are planned).
+above, `cargo install` and `npm install -g zavik` cover the main doors
+today (brew/winget one-liners are planned).
 
 > **For AI agents:** clone + `cargo build --release` is the canonical
 > zero-mystery install. After that, `zavik context --json` is the fastest
@@ -646,7 +656,7 @@ The full keyword table lives in `crates/plugins/src/detector/`.
 
 ## Status & honesty
 
-- Everything described above is implemented and under test (210 passing,
+- Everything described above is implemented and under test (235 passing,
   clippy clean). Roadmap: [ROADMAP.md](ROADMAP.md).
 - **Language**: human-facing CLI messages ship in **pt-BR + English** with
   **English as the default** (`--lang pt-BR` to switch); the

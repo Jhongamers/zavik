@@ -393,10 +393,12 @@ swift-argument-parser, googletest). Findings:
       at any time (redirect preserves the old URL; the sweep playbook already
       exists — Lote B); **recheck `zavik` in the browser on publish day** — if
       it frees up, reevaluate cost-benefit with the facts on the table.
-- [ ] **Publish to npm + crates.io on the day** (new account, name `zavik`;
+- [x] **Publish to npm + crates.io on the day** (new account, name `zavik`;
       if taken by then → fallback `zavik-cli` / `@jhongamers/zavik`).
       `cargo publish -p zavik` and `npm publish` pointing at the most recent
-      Release binary.
+      Release binary. ✅ done 31/12/2026 — `zavik@0.1.4` live on both
+      registries (7/7 crates; npm landed in the staged queue and was
+      approved); flow + migration calendar in `docs/design-publish.md`.
 - [ ] **Update-notice channel for installed binaries (MoR sync batch) — $0**
       (registered 20/10): unit = **release/tag, not commit**. (a) Version
       notice = `GET releases/latest` (GitHub free: 60 req/h per IP), at most

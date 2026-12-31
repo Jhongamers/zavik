@@ -63,7 +63,9 @@ junto com a porta F3 (binários per-platform).
 ## 5. Publicação (founder) e bump de release
 
 - Publicar: `cd npm && npm publish` (conta npm do fundador; nome `zavik`
-  checado livre em 26/10 — rechecar no dia).
+  checado livre em 26/10 — rechecar no dia). O fluxo real de publicação
+  (2FA, staged, rate-limit, migração até 28/02/2027) ficou registrado em
+  `docs/design-publish.md`.
 - Bump de release passa a ser os 8 pins: workspace `version` + `Cargo.lock` +
   deps internas do `Cargo.toml` (raiz) + `install.sh` FALLBACK + `action.yml`
   + `action-smoke` + `npm/package.json` + snippets dos READMEs. Os pins de

@@ -38,6 +38,16 @@ Windows: pegue o `.zip` em
 (espelhos, ambiente air-gapped, testes), `ZAVIK_LATEST_URL` (endpoint da
 última release).
 
+**Via npm** (linux x64/arm64, macOS arm64):
+
+```bash
+npm install -g zavik                # ou: npx zavik
+```
+
+Shim sem dependências: `npm install` só copia arquivos e não executa nada;
+o binário verificado (sha256) baixa na primeira execução
+([design](docs/design-npm.md)).
+
 **Da fonte** (sempre funciona):
 
 ```bash
